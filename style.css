@@ -84,3 +84,12 @@ h1{font-size:clamp(2.7rem,7.2vw,5.3rem);letter-spacing:-.025em}h1 em{font-style:
 .bm:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--acc)}.bc:first-child .bm:after{left:50%}.bc:last-child .bm:after{right:50%}
 .brs+.ln{margin-top:0}
 @media(max-width:860px){.bc:before,.bm:after{display:none}.bc{padding-bottom:12px}}
+/* v6: small polish */
+.hf{display:none}.hc{box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#featured{grid-template-columns:repeat(2,1fr)}#featured .im img{height:320px}
+a.pill[href]:after{content:"See the flow →";display:block;margin-top:14px;color:var(--acc);font-weight:600;font-size:.88rem}
+a.pill[href]:hover h3{color:var(--acc)}
+h2:after{content:"";display:block;width:54px;height:3px;background:var(--acc);margin-top:14px;border-radius:2px}
+.dk h2:after,.hero h1:after,.bph h2:after{display:none}.dk h2:after{display:block}
+@media(max-width:700px){#featured{grid-template-columns:1fr}#featured .im img{height:260px}}
+section[style*="center"] h2:after{margin-left:auto;margin-right:auto}
