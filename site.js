@@ -23,7 +23,7 @@ function openCase(j){var p=P[j],d=document.getElementById("dlg");d.innerHTML='<d
 document.addEventListener("DOMContentLoaded",function(){
 var pg=document.body.dataset.p;
 document.body.insertAdjacentHTML("afterbegin",'<header><div class="wrap"><a class="logo" href="index.html">Maha Saleemi<i>.</i></a><nav>'+PAGES.map(function(x){return '<a href="'+x[0]+'"'+(x[0]==pg?' class="on"':'')+'>'+x[1]+'</a>'}).join("")+'</nav></div></header><dialog id="dlg"></dialog>');
-document.body.insertAdjacentHTML("beforeend",'<footer><div class="wrap"><span>© Maha Saleemi · Email copywriting, strategy and design · Pakistan</span></div></footer>');
+document.body.insertAdjacentHTML("beforeend",'<footer><div class="wrap"><span>© Maha Saleemi · Klaviyo email marketing specialist · Pakistan</span></div></footer>');
 document.querySelectorAll("[data-mail]").forEach(function(a){a.href=MAILTO});
 document.querySelectorAll("[data-gmail]").forEach(function(a){a.href=GMAIL;a.target="_blank";a.rel="noopener"});
 document.querySelectorAll("[data-li]").forEach(function(a){a.href=LI;a.target="_blank";a.rel="noopener"});
