@@ -1,5 +1,5 @@
 function $(s) { return document.querySelector(s); }
-function img(p, n) { return "emails/" + p.slug + "-" + n + "." + (p.ext || "webp"); }
+function img(p, n) { return "" + p.slug + "-" + n + "." + (p.ext || "webp"); }
 function find(slug) { return PROJECTS.filter(function (p) { return p.slug == slug; })[0]; }
 function tint(p) { return "--c:" + p.color + ";--t:" + p.text; }
 
@@ -62,7 +62,7 @@ if ($("#case")) {
 /* ---- flow maps (pictures, see maps.js) ---- */
 function mapHTML(name, alt) {
   var d = MAPS[name]; if (!d) return "";
-  return '<div class="mapbox"><picture><source media="(max-width:700px)" srcset="maps/' + name + '-m.webp" width="' + d[2] + '" height="' + d[3] + '"><img src="maps/' + name + '.webp" width="' + d[0] + '" height="' + d[1] + '" alt="' + alt + '" draggable="false"></picture><button type="button" class="btn showmap" aria-expanded="false">Show the whole map</button></div>';
+  return '<div class="mapbox"><picture><source media="(max-width:700px)" srcset="' + name + '-m.webp" width="' + d[2] + '" height="' + d[3] + '"><img src="' + name + '.webp" width="' + d[0] + '" height="' + d[1] + '" alt="' + alt + '" draggable="false"></picture><button type="button" class="btn showmap" aria-expanded="false">Show the whole map</button></div>';
 }
 document.addEventListener("click", function (e) {
   var b = e.target.closest && e.target.closest(".showmap"); if (!b) return;
