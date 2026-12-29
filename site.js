@@ -1,37 +1,92 @@
-document.documentElement.className="js";
-var EMAIL="mahasaleemi053@gmail.com",LI="https://www.linkedin.com/in/maha-s-7bb503419";
-var SUBJ="Free audit request",BODY="Hi Maha,\n\nI’d like a free audit of my Klaviyo flows.\n\nStore link: \nWhat I currently run in Klaviyo: \nMy main goal (more sales, repeat orders, or both): \n\nThanks,";
-var MAILTO="mailto:"+EMAIL+"?subject="+encodeURIComponent(SUBJ)+"&body="+encodeURIComponent(BODY);
-var GMAIL="https://mail.google.com/mail/?view=cm&fs=1&to="+EMAIL+"&su="+encodeURIComponent(SUBJ)+"&body="+encodeURIComponent(BODY);
-var PAGES=[["index.html","Home"],["work.html","Work"],["process.html","Process"],["credentials.html","Credentials"],["contact.html","Contact"]];
-var P=[
-{t:"Flow",k:"Welcome flow",n:"Marlow Daily",h:"Pop-up signup to first order",i:"marlow-welcome",c:"A probiotic on a shelf crowded with 50 and 100 billion CFU bottles. Shoppers hesitate on two things: price and dose.",b:"A four-email flow that delivers the 10% code, builds trust, answers the dose objection head on, and closes with an expiry reminder.",m:["Pop-up signup, 10% off","4 emails, 9 days","First order"],s:[["Day 0","The code","Deliver the 10% code with the product and both prices."],["Day 1","Build trust","Position $29 between budget and premium bottles."],["Day 4","Handle the objection","Answer “only 15 billion CFU?” head on."],["Day 9","Expiry reminder","A three-line recap and one last push."]]},
-{t:"Flow",k:"Post-purchase flow",n:"Marlow Daily",h:"First order to reorder",i:"marlow-post",c:"Most brands stop at the order confirmation, so first-time buyers rarely become reorderers.",b:"A five-email flow that walks a new customer through the first bottle, asks for a review at the right moment and prompts the reorder before the 30 capsules run out.",m:["First order placed","5 emails, 27 days","Review, then reorder"],s:[["Day 0","Order confirmed","Confirm the order and explain how to take it."],["Day 4","Check-in","Honest expectations and a habit trick."],["Day 11","The science","Explain the six strains and why the dose is not bigger."],["Day 21","Review ask","Ask for a review, with 15% off the next order."],["Day 27","Reorder","Prompt the reorder before the bottle runs out; push subscription."]]},
-{t:"Flow",k:"Cart abandonment flow",n:"Lumen D",h:"Checkout started to order",i:"lumen-d",c:"A vitamin D3 + K2 drop where the cart is $26 and the hesitation is about the product, not the price.",b:"Each email answers one doubt in turn, 10% off comes last, and returning customers are split off to a separate restock path.",m:["Checkout started, no order","5 emails, 2 branches","Recover the cart"],s:[["1 hour","Cart reminder","Cart contents, what is in the bottle, the 60-day guarantee."]],br:[["New customers",[["+24 hrs","Why there is K2","Answers the first product question and explains drops over pills."],["+48 hrs","The math","Reframes $26 as about 29 cents a day."],["+24 hrs","10% off, 48 hours","LUMEN10 for anyone still holding out. No fake timer."]]],["Returning customers",[["+24 hrs","Restock nudge","Skips the education. Subscribe at $22 or buy one bottle at $26."]]]]},
-{t:"Flow",k:"Welcome flow",n:"Softland",h:"Signup to first box",i:"softland",c:"A sleep mix needs a first step smaller than a purchase, so the flow starts by asking when the reader goes to bed.",b:"A flight-to-bed story. The flow opens with a bedtime pick, then builds the offer around that choice.",m:["Signs up for updates","4 emails","First order"],s:[["Signup","The Boarding Pass","Collects a bedtime with a tap. No purchase ask yet."],["Then","Gate Change","The offer: $36 one box or $30 monthly, free sleep mask, and a nod to the chosen time."],["Then","Two Tomorrows","The nudge: two versions of tomorrow morning."],["Then","Sixty Nights","Last call. The free mask ends Sunday and the guarantee carries the risk."]]},
-{t:"Campaign",k:"Launch campaign",n:"Tidewell",h:"Low Power Mode: a serum launch",i:"tidewell",c:"A barrier serum launch has to explain a problem people feel but cannot name: skin that stings.",b:"One idea runs through every email: skin is a battery that needs charging, and the emails look like the phone you read them on. Non-buyers get their own follow-ups.",m:["Launch, then non-buyers","4 emails, 5 days","First order of the serum"],s:[["Day 1 · everyone","Low battery","A sting check and a battery quiz."],["Day 2 · everyone","Plug your skin in","What is in the bottle and what stays out."],["Day 4 · non-buyers","Seven days off","Turn four things off for seven days."],["Day 5 evening · non-buyers","Travel size ends Sunday","A free travel size as the last nudge."]]},
-{t:"Campaign",k:"Launch campaign",n:"gramme",h:"The Dose Check",i:"gramme",c:"Collagen gummies rarely say how much collagen is inside.",b:"Tease the missing number, reveal 2.5g, answer whether swallowed collagen works, then close with the launch offer.",m:["Launch campaign","4 emails, 5 days","15% off first order"],s:[["Day 1","The teaser","Sends readers to check their own label."],["Day 2","The launch","Reveals 2.5g per serving, with the offer."],["Day 4","The honest answer","Realistic week-by-week expectations."],["Day 5","Last call","The offer ends at midnight."]]},
-{t:"Campaign",k:"Launch campaign",n:"Bloomtint",h:"Petal Tint launch",i:"bloomtint",c:"Six shades can overwhelm a first-time buyer, so the message has to stay simple.",b:"One product, one message: one swipe for lips and cheeks. Free first-order shipping supplies the deadline.",m:["Launch campaign","3 emails","Free first-order shipping"],s:[["Email 1","Launch","The stick, six shades, dab-blend-done."],["Email 2","Shade guide","Choose by mood, with mix-and-match ideas."],["Email 3","Offer ends tonight","Free shipping ends at midnight, plus a short FAQ."]]},
-{t:"Campaign",k:"Launch campaign",n:"Vesper",h:"The Evening Edit",i:"vesper",c:"Evening wear has to create desire first and urgency second.",b:"A dark, editorial launch. Private access until Sunday does the selling, and each email shows a different side of the collection.",m:["Launch campaign","4 emails","Private access until Sunday"],s:[["Email 1","Launch","Three pieces, one color, built for dusk to midnight."],["Email 2","Lookbook","A night out from 8 PM to midnight."],["Email 3","The craft","How the coat is made, plus fit and returns."],["Email 4","Last call","Why to act before it opens to everyone."]]},
-{t:"Campaign",k:"Launch campaign",n:"Ember Burger Co.",h:"The Hot Honey Smash",i:"ember",c:"A limited-time burger has days, not weeks, to sell.",b:"A loud, fast launch. Free fries with a code and a Sunday deadline drive the order, in one short, punchy voice.",m:["Launch campaign","4 emails","Free fries with code"],s:[["Email 1","Launch","The burger, the sauce and the voucher."],["Email 2","Anatomy","Seven layers pulled apart and how to eat it."],["Email 3","Combo","Burger, fries and drink for $13.98, shown as a receipt."],["Email 4","Last call","Gone Sunday."]]}];
-function nd(s,n){return '<div class="ln"></div><div class="nd wt">'+s[0]+'</div><div class="ln"></div><div class="nd"><small>Email '+n+'</small><b>'+s[1]+'</b><span>'+s[2]+'</span></div>'}
-function flow(p){var n=0,h='<div class="fl"><div class="nd tr"><small>'+(p.t=="Flow"?"Trigger":"Format")+'</small>'+p.m[0]+'</div>';p.s.forEach(function(s){h+=nd(s,++n)});
-if(p.br){h+='<div class="ln"></div><div class="nd sp"><small>Split</small>'+(p.sp||p.br.map(function(b){return b[0]}).join(" / "))+'</div><div class="ln"></div><div class="brs" style="grid-template-columns:repeat('+p.br.length+',1fr)">'+p.br.map(function(b){var x=n,t='<div class="fl bc"><div class="nd wt">'+b[0]+'</div>';b[1].forEach(function(s){t+=nd(s,++x)});return t+'<div class="bm"></div></div>'}).join("")+'</div>'}return h+'<div class="ln"></div><div class="nd wt">End</div></div>'}
-function card(p,j){return '<article class="card rv" data-t="'+p.t+'" data-j="'+j+'"><div class="im"><img loading="lazy" src="'+p.i+'.jpg" alt="'+p.n+' emails"><span class="tg">'+p.t+'</span></div><div class="cb"><small>'+p.k+'</small><h3>'+p.n+': '+p.h+'</h3><p>'+p.b+'</p><u>Open case →</u></div></article>'}
-function fill(id,l){var e=document.getElementById(id);if(e)e.innerHTML=l.map(function(p){return card(p,P.indexOf(p))}).join("")}
-function openCase(j){var p=P[j],d=document.getElementById("dlg");d.innerHTML='<div class="dh"><b>'+p.n+'</b><button type="button" id="x">Close ✕</button></div><div class="db"><p class="eye">'+p.k+'</p><h2>'+p.h+'</h2><p class="note" style="margin:14px 0 18px">Spec project: a concept built for a fictional brand to show how I plan and write email.</p><div class="meta"><div><small>Trigger / format</small>'+p.m[0]+'</div><div><small>Length</small>'+p.m[1]+'</div><div><small>Goal / offer</small>'+p.m[2]+'</div></div><div class="two"><div><h4>The challenge</h4><p>'+p.c+'</p></div><div><h4>The approach</h4><p>'+p.b+'</p></div></div><h4>Flow map</h4><div class="fw">'+flow(p)+'</div><h4>The emails</h4><a href="'+p.i+'.jpg" target="_blank" rel="noopener"><img src="'+p.i+'.jpg" alt="'+p.n+' emails"></a><div style="margin-top:26px;text-align:center"><a class="btn" href="'+GMAIL+'" target="_blank" rel="noopener">Want this for your store? Get a free audit</a></div></div>';d.showModal();d.scrollTop=0;document.getElementById("x").onclick=function(){d.close()}}
-document.addEventListener("DOMContentLoaded",function(){
-var pg=document.body.dataset.p;
-document.body.insertAdjacentHTML("afterbegin",'<header><div class="wrap"><a class="logo" href="index.html">Maha Saleemi<i>.</i></a><nav>'+PAGES.map(function(x){return '<a href="'+x[0]+'"'+(x[0]==pg?' class="on"':'')+'>'+x[1]+'</a>'}).join("")+'</nav></div></header><dialog id="dlg"></dialog>');
-document.body.insertAdjacentHTML("beforeend",'<footer><div class="wrap"><span>© Maha Saleemi · Klaviyo email marketing specialist · Pakistan</span></div></footer>');
-document.querySelectorAll("[data-mail]").forEach(function(a){a.href=GMAIL;a.target="_blank";a.rel="noopener"});
-document.querySelectorAll("[data-mailto]").forEach(function(a){a.href=MAILTO});
-document.querySelectorAll("[data-gmail]").forEach(function(a){a.href=GMAIL;a.target="_blank";a.rel="noopener"});
-document.querySelectorAll("[data-li]").forEach(function(a){a.href=LI;a.target="_blank";a.rel="noopener"});
-fill("featured",[P[0],P[2],P[4],P[1]]);fill("all",P);var hf=document.getElementById("heroflow");if(hf)hf.innerHTML=flow({t:"Flow",m:["Pop-up signup, 10% off"],s:P[0].s.slice(0,3)});
-document.querySelectorAll(".card").forEach(function(c){c.onclick=function(){openCase(+c.dataset.j)}});
-var d=document.getElementById("dlg");d.onclick=function(e){if(e.target==d)d.close()};
-var tb=document.querySelectorAll(".tabs button");tb.forEach(function(b){b.onclick=function(){tb.forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.querySelectorAll("#all .card").forEach(function(c){c.style.display=(b.dataset.f=="All"||c.dataset.t==b.dataset.f)?"":"none"})}});
-var cp=document.getElementById("copy");if(cp)cp.onclick=function(){var t="Hi Maha, I’d like a free audit of my Klaviyo flows. Store link: ___ . What I currently run in Klaviyo: ___ . My main goal: ___ .";try{navigator.clipboard.writeText(t).then(function(){cp.textContent="Copied. Paste it into a LinkedIn message."},function(){cp.textContent=t})}catch(e){cp.textContent=t}};
-var els=document.querySelectorAll(".rv,.pill,.sop");if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){e.classList.add("rv");io.observe(e)})}else els.forEach(function(e){e.classList.add("in")});
+function $(s) { return document.querySelector(s); }
+function img(p, n) { return "emails/" + p.slug + "-" + n + "." + (p.ext || "webp"); }
+function find(slug) { return PROJECTS.filter(function (p) { return p.slug == slug; })[0]; }
+function tint(p) { return "--c:" + p.color + ";--t:" + p.text; }
+
+function tiles(list) {
+  return '<div class="grid r' + (list.length % 3) + '">' + list.map(function (p) {
+    var n = p.emails.length;
+    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="tile">' + [1, 2, 3].slice(0, Math.min(3, n)).map(function (k) { return '<img loading="lazy" src="' + img(p, k) + '" alt="">'; }).join("") + "</span><b>" + p.brand + "</b><span>" + p.kind + ", " + n + " emails</span></a>";
+  }).join("") + "</div>";
+}
+document.querySelectorAll("[data-mail]").forEach(function (a) {
+  /* on phones open the mail app, on computers open Gmail */
+  if (window.matchMedia("(pointer: coarse)").matches) { a.href = a.dataset.app; a.removeAttribute("target"); }
 });
+if ($("#copy")) $("#copy").onclick = function () {
+  var b = this, a = "mahasaleemi053@gmail.com";
+  function ok() { b.textContent = "Copied"; }
+  function manual() { var s = window.getSelection(), g = document.createRange(); g.selectNodeContents($(".addr")); s.removeAllRanges(); s.addRange(g); b.textContent = "Selected, now copy it"; }
+  try { navigator.clipboard.writeText(a).then(ok, manual); } catch (e) { manual(); }
+};
+if ($("#path")) $("#path").innerHTML = STAGES.map(function (s) {
+  return '<li><div class="mo"><h3>' + s.flow + "</h3><p>" + s.when + '</p></div><div class="mini">' + PROJECTS.filter(function (p) { return p.stage == s.id; }).map(function (p) {
+    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="pic"><img loading="lazy" src="' + img(p, 1) + '" alt=""></span><b>' + p.brand + "</b><span>" + p.kind + "</span></a>";
+  }).join("") + "</div></li>";
+}).join("");
+if ($("#stages")) {
+  $("#jump").innerHTML = STAGES.map(function (s) { return '<a href="#' + s.id + '">' + s.flow + "</a>"; }).join("");
+  $("#stages").innerHTML = STAGES.map(function (s) {
+      return '<section class="wrap group" id="' + s.id + '"><h2>' + s.flow + '</h2><p class="sub">' + s.when + "</p>" + tiles(PROJECTS.filter(function (p) { return p.stage == s.id; })) + "</section>";
+    }).join("");
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: "instant" }); }
+}
+
+/* ---- one project ---- */
+function project() {
+  var box = $("#case"), i = PROJECTS.indexOf(find(location.hash.slice(1)));
+  if (i < 0) { if (!box.innerHTML) location.replace("work.html"); return; }
+  var p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length], E = p.emails;
+  document.title = p.brand + ", " + p.kind + " | Maha Saleemi";
+  box.innerHTML = '<section class="top" style="' + tint(p) + '"><div class="wrap"><h1>' + p.kind + "</h1><p>" + p.brand + ", " + E.length + " emails</p></div></section>" +
+    '<section class="wrap idea"><div><h2>The problem</h2><p>' + p.challenge + "</p></div><div><h2>My idea</h2><p>" + p.approach + "</p></div>" +
+    (p.did ? '<div class="did"><h2>What I did</h2><ul>' + p.did.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ul></div>" : "") + "</section>" +
+    '<section class="wrap flowhead"><h2>The emails, in order</h2><p class="sub">Click any email to read it full size.</p></section>' +
+    '<section class="line wrap" style="--n:' + E.length + '" tabindex="0" aria-label="The emails in order">' + E.map(function (e, k) {
+      return '<article class="' + (e[4] ? "alt" : "") + '"><p class="when">' + (e[4] ? e[4] + (e[0] && e[4] != "When they subscribe" && e[4].charAt(0) != "“" ? ", " + e[0] : "") : e[0] || "Email " + (k + 1)) + "</p><h3>" + e[1] + "</h3><p>" + e[2] + '</p><button type="button" aria-label="Open ' + e[1] + ' full size"><img src="' + img(p, e[3] || k + 1) + '" alt="' + p.brand + " email: " + e[1] + '"></button></article>';
+    }).join("") + "</section>" +
+    '<section class="wrap mapsec"><h2>The flow map</h2><p class="sub">Who gets each email, when it sends, and how people leave.</p>' + mapHTML(p.slug, "Flow map for " + p.brand + ", showing the timing, checks and exits between the emails listed above") + "</section>" +
+    '<div class="wrap note">' + (p.client ? "" : "Concept project for an invented brand, made to show how I plan and design email.") + "</div>" +
+    '<a class="next" href="case.html#' + next.slug + '" style="' + tint(next) + '"><span class="wrap">Next: ' + next.kind + ", " + next.brand + '</span></a><dialog id="big"><button type="button" class="btn">Close</button><img alt=""></dialog>';
+  var d = $("#big");
+  document.querySelectorAll(".line button").forEach(function (b) {
+    b.onclick = function () { var s = b.querySelector("img"), t = d.querySelector("img"); t.src = s.src; t.alt = s.alt; d.showModal(); d.scrollTop = 0; };
+  });
+  d.onclick = function (e) { if (e.target.tagName != "IMG") d.close(); };
+}
+if ($("#case")) {
+  project();
+  window.addEventListener("hashchange", function () { if (find(location.hash.slice(1))) { project(); window.scrollTo({ top: 0, behavior: "instant" }); } });
+}
+
+/* ---- flow maps (pictures, see maps.js) ---- */
+function mapHTML(name, alt) {
+  var d = MAPS[name]; if (!d) return "";
+  return '<div class="mapbox"><picture><source media="(max-width:700px)" srcset="maps/' + name + '-m.webp" width="' + d[2] + '" height="' + d[3] + '"><img src="maps/' + name + '.webp" width="' + d[0] + '" height="' + d[1] + '" alt="' + alt + '" draggable="false"></picture><button type="button" class="btn showmap" aria-expanded="false">Show the whole map</button></div>';
+}
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".showmap"); if (!b) return;
+  var box = b.parentNode, open = box.classList.toggle("open");
+  b.textContent = open ? "Show less" : "Show the whole map"; b.setAttribute("aria-expanded", open);
+  if (!open) box.scrollIntoView({ block: "start" });
+});
+["contextmenu", "dragstart"].forEach(function (ev) {
+  document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest(".mapbox")) e.preventDefault(); });
+});
+function tabs(bar, out, list) {
+  function show(i) {
+    $(bar).querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", k == i); });
+    var x = list[i];
+    $(out).innerHTML = '<p class="mapnote">' + x.note + "</p>" + mapHTML(x.map, x.alt);
+  }
+  $(bar).innerHTML = list.map(function (x) { return '<button type="button">' + x.tab + "</button>"; }).join("");
+  $(bar).querySelectorAll("button").forEach(function (b, i) { b.onclick = function () { show(i); }; });
+  show(0);
+}
+if ($("#mtabs")) {
+  tabs("#mtabs", "#mmap", STAGES.map(function (s) {
+    var p = find(s.example);
+    return { tab: { low: "Replenishment flow", news: "Product launch campaign" }[s.id] || s.flow, map: p.slug, alt: "Flow map for " + p.brand, note: s.when + ' <a href="case.html#' + p.slug + '">See the emails</a>' };
+  }));
+  tabs("#atabs", "#amap", ADVANCED);
+}
