@@ -6,7 +6,7 @@ function tint(p) { return "--c:" + p.color + ";--t:" + p.text; }
 function tiles(list) {
   return '<div class="grid r' + (list.length % 3) + '">' + list.map(function (p) {
     var n = p.emails.length;
-    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="tile">' + [1, 2, 3].slice(0, Math.min(3, n)).map(function (k) { return '<img loading="lazy" src="' + img(p, k) + '" alt="">'; }).join("") + "</span><b>" + p.brand + "</b><span>" + p.kind + ", " + n + " emails</span></a>";
+    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="tile">' + [1, 2, 3].slice(0, Math.min(3, n)).map(function (k) { return '<img loading="lazy" src="' + "s-" + img(p, k) + '" alt="">'; }).join("") + "</span><b>" + p.brand + "</b><span>" + p.kind + ", " + n + " emails</span></a>";
   }).join("") + "</div>";
 }
 document.querySelectorAll("[data-mail]").forEach(function (a) {
@@ -21,7 +21,7 @@ if ($("#copy")) $("#copy").onclick = function () {
 };
 if ($("#path")) $("#path").innerHTML = STAGES.map(function (s) {
   return '<li><div class="mo"><h3>' + s.flow + "</h3><p>" + s.when + '</p></div><div class="mini">' + PROJECTS.filter(function (p) { return p.stage == s.id; }).map(function (p) {
-    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="pic"><img loading="lazy" src="' + img(p, 1) + '" alt=""></span><b>' + p.brand + "</b><span>" + p.kind + "</span></a>";
+    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="pic"><img loading="lazy" src="' + "s-" + img(p, 1) + '" alt=""></span><b>' + p.brand + "</b><span>" + p.kind + "</span></a>";
   }).join("") + "</div></li>";
 }).join("");
 if ($("#stages")) {
