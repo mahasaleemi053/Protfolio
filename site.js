@@ -111,11 +111,3 @@ if ($("#mtabs")) {
 watch();
 window.addEventListener("beforeprint", function () { document.querySelectorAll("img[data-src]").forEach(load); });
 
-var menu = $(".menu");
-if (menu) {
-  var top_ = $("header"), flip = function (on) { top_.classList.toggle("on", on); menu.setAttribute("aria-expanded", on); menu.textContent = on ? "Close" : "Menu"; };
-  menu.onclick = function () { flip(!top_.classList.contains("on")); };
-  document.addEventListener("click", function (e) { if (!top_.contains(e.target)) flip(false); });
-  document.addEventListener("keydown", function (e) { if (e.key == "Escape") flip(false); });
-  window.addEventListener("pageshow", function () { flip(false); });
-}
