@@ -16,7 +16,7 @@ function watch() { document.querySelectorAll("img[data-src]").forEach(function (
 function tiles(list) {
   return '<div class="grid r' + (list.length % 3) + '">' + list.map(function (p) {
     var n = p.emails.length;
-    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="tile">' + [1, 2, 3].slice(0, Math.min(3, n)).map(function (k) { return '<img data-src="' + "s-" + img(p, k) + '" alt="">'; }).join("") + "</span><b>" + p.brand + "</b><span>" + p.kind + ", " + n + " emails</span></a>";
+    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="tile">' + [1, 2, 3].slice(0, Math.min(3, n)).map(function (k) { return '<img data-src="' + "s-" + img(p, k) + '" alt="">'; }).join("") + "</span><b>" + p.brand + "</b><span>" + p.kind + ', <span class="nb">' + n + " emails</span></span></a>";
   }).join("") + "</div>";
 }
 document.querySelectorAll("[data-mail]").forEach(function (a) {
@@ -31,7 +31,7 @@ if ($("#copy")) $("#copy").onclick = function () {
 };
 if ($("#path")) $("#path").innerHTML = STAGES.map(function (s) {
   return '<li><div class="mo"><h3>' + s.flow + "</h3><p>" + s.when + '</p></div><div class="mini">' + PROJECTS.filter(function (p) { return p.stage == s.id; }).map(function (p) {
-    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="pic"><img data-src="h-' + p.slug + '.webp" alt=""></span><b>' + p.brand + "</b><span>" + p.kind + "</span></a>";
+    return '<a href="case.html#' + p.slug + '" style="' + tint(p) + '"><span class="pic"><img data-src="h-' + p.slug + '.webp" alt=""></span><b>' + p.brand + "</b><span" + (p.kind == s.flow || (s.id == "news" && p.kind == "Product launch campaign") ? ' class="same"' : "") + ">" + p.kind + "</span></a>";
   }).join("") + "</div></li>";
 }).join("");
 if ($("#stages")) {
@@ -48,22 +48,29 @@ function project() {
   if (i < 0) { if (!box.innerHTML) location.replace("work.html"); return; }
   var p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length], E = p.emails;
   document.title = p.brand + ", " + p.kind + " | Maha Saleemi";
-  box.innerHTML = '<section class="top" style="' + tint(p) + '"><div class="wrap"><h1>' + p.kind + "</h1><p>" + p.brand + ", " + E.length + " emails</p></div></section>" +
+  box.innerHTML = '<section class="top" style="' + tint(p) + '"><div class="wrap"><h1>' + p.kind.replace("Post-purchase", '<span class="nb">Post-purchase</span>') + "</h1><p>" + p.brand + ", " + E.length + " emails</p></div></section>" +
     '<section class="wrap idea"><div><h2>The problem</h2><p>' + p.challenge + "</p></div><div><h2>My idea</h2><p>" + p.approach + "</p></div>" +
     (p.did ? '<div class="did"><h2>What I did</h2><ul>' + p.did.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ul></div>" : "") + "</section>" +
-    '<section class="wrap flowhead"><h2>The emails, in order</h2><p class="sub">Click any email to read it full size.</p></section>' +
+    '<section class="wrap flowhead"><h2>The emails, in order</h2><p class="sub">Open any email to read it full size.</p></section>' +
     '<section class="line wrap" style="--n:' + E.length + '" tabindex="0" aria-label="The emails in order">' + E.map(function (e, k) {
       return '<article class="' + (e[4] ? "alt" : "") + '"><p class="when">' + (e[4] ? e[4] + (e[0] && e[4] != "When they subscribe" && e[4].charAt(0) != "“" ? ", " + e[0] : "") : e[0] || "Email " + (k + 1)) + "</p><h3>" + e[1] + "</h3><p>" + e[2] + '</p><button type="button" aria-label="Open ' + e[1] + ' full size"><img ' + size(p, e[3] || k + 1) + 'data-src="' + img(p, e[3] || k + 1) + '" alt="' + p.brand + " email: " + e[1] + '"></button></article>';
     }).join("") + "</section>" +
     '<section class="wrap mapsec"><h2>The flow map</h2><p class="sub">Who gets each email, when it sends, and how people leave.</p>' + mapHTML(p.slug, "Flow map for " + p.brand + ", showing the timing, checks and exits between the emails listed above") + "</section>" +
     '<div class="wrap note">' + (p.client ? "" : "Concept project for an invented brand, made to show how I plan and design email.") + "</div>" +
-    '<a class="next" href="case.html#' + next.slug + '" style="' + tint(next) + '"><span class="wrap">Next: ' + next.kind + ", " + next.brand + '</span></a><dialog id="big"><button type="button" class="btn">Close</button><img alt=""></dialog>';
-  var d = $("#big");
-  document.querySelectorAll(".line button").forEach(function (b) {
-    b.onclick = function () { var s = b.querySelector("img"), t = d.querySelector("img"); t.src = s.dataset.src || s.src; t.alt = s.alt; d.showModal(); d.scrollTop = 0; };
-  });
+    '<a class="next" href="case.html#' + next.slug + '" style="' + tint(next) + '"><span class="wrap">Next: ' + next.kind + ", " + next.brand + '</span></a><dialog id="big"><div class="bar"><button type="button" class="btn">Close</button><span></span><button type="button" class="btn nx">Next email</button></div><img alt=""></dialog>';
+  var d = $("#big"), pics = [].slice.call(document.querySelectorAll(".line button img")), at = 0;
+  function open(k) {
+    var i = pics[k], t = d.querySelector("img"); at = k;
+    t.src = i.dataset.src || i.src; t.alt = i.alt;
+    d.querySelector(".bar span").textContent = (k + 1) + " of " + pics.length;
+    d.querySelector(".nx").style.visibility = k < pics.length - 1 ? "" : "hidden";
+    if (!d.open) d.showModal(); d.scrollTop = 0;
+  }
+  document.querySelectorAll(".line button").forEach(function (b, k) { b.onclick = function () { open(k); }; });
   watch();
-  d.onclick = function (e) { if (e.target.tagName != "IMG") d.close(); };
+  d.onclick = function (e) {
+    if (e.target.closest(".nx")) open(at + 1); else if (e.target.tagName != "IMG" && !(e.target.closest(".bar") && e.target.tagName != "BUTTON")) d.close();
+  };
 }
 if ($("#case")) {
   project();
@@ -97,9 +104,18 @@ function tabs(bar, out, list) {
 if ($("#mtabs")) {
   tabs("#mtabs", "#mmap", STAGES.map(function (s) {
     var p = find(s.example);
-    return { tab: { low: "Replenishment flow", news: "Product launch campaign" }[s.id] || s.flow, map: p.slug, alt: "Flow map for " + p.brand, note: s.when + ' <a href="case.html#' + p.slug + '">See the emails</a>' };
+    return { tab: { low: "Replenishment flow", news: "Product launch campaign" }[s.id] || s.flow, map: p.slug, alt: "Flow map for " + p.brand, note: s.when + ' <a href="case.html#' + p.slug + '" class="nb">See the emails</a>' };
   }));
   tabs("#atabs", "#amap", ADVANCED);
 }
 watch();
 window.addEventListener("beforeprint", function () { document.querySelectorAll("img[data-src]").forEach(load); });
+
+var menu = $(".menu");
+if (menu) {
+  var top_ = $("header"), flip = function (on) { top_.classList.toggle("on", on); menu.setAttribute("aria-expanded", on); menu.textContent = on ? "Close" : "Menu"; };
+  menu.onclick = function () { flip(!top_.classList.contains("on")); };
+  document.addEventListener("click", function (e) { if (!top_.contains(e.target)) flip(false); });
+  document.addEventListener("keydown", function (e) { if (e.key == "Escape") flip(false); });
+  window.addEventListener("pageshow", function () { flip(false); });
+}
